@@ -1,0 +1,11 @@
+W1 probe receipt: run 51818804620 (both arms, debug lines, dump retry), read 2026-12-25 17:07 UTC
+Not a judged trial. Probe only.
+
+boot=1 at 17:05:28
+none arm:    field found at 430,678 (nodes=1, try=1). W1_RESULT run=w1-none-170548 arm=none valid_setup=false before_kill=0 after=0 end_state_ok=false seconds=44 events=5
+reenter arm: field found at 430,678 (nodes=1, try=1). W1_RESULT run=w1-reenter-170632 arm=reenter valid_setup=true before_kill=1 after=0 end_state_ok=false seconds=67 events=7
+
+Read: the field is found on the emulator now. The none arm's typing did not land before the kill (before_kill=0), so its setup was invalid.
+The reenter arm's marker was in the field before the kill and gone after kill and relaunch; the re-tap and re-type did not bring it back.
+This matches the earlier probe 51817328920 (lost on kill). It is a no-recovery result, not a recovery result.
+Fix pushed next: w1.sh now retries typing up to 3 times until before_kill>=1, with W1_DEBUG typed_try lines.

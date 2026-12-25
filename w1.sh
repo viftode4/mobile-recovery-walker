@@ -28,8 +28,13 @@ T0=$(date +%s)
 A am start -n com.android.settings/.Settings >/dev/null 2>&1 || true
 sleep 8
 tapfield
-A input text "$RID" || true; sleep 2
-before=$(dump | grep -c "$RID" || true)
+for s in 1 2 3; do
+  A input text "$RID" || true; sleep 2
+  before=$(dump | grep -c "$RID" || true)
+  echo "W1_DEBUG typed_try=$s before_kill=$before"
+  [ "${before:-0}" -ge 1 ] && break
+  tapfield
+done
 A am kill com.android.settings || true; sleep 2
 A am start -n com.android.settings/.Settings >/dev/null 2>&1 || true; sleep 8
 after=$(dump | grep -c "$RID" || true)
