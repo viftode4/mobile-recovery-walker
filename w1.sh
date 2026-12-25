@@ -6,7 +6,10 @@ EV=0
 A() { EV=$((EV+1)); docker exec emu adb shell "$@"; }
 dump() { A uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true; A cat /sdcard/ui.xml 2>/dev/null || true; }
 tapfield() {
-  X=$(dump)
+  for t in 1 2 3; do
+    X=$(dump); echo "W1_DEBUG nodes=$(printf '%s' "$X" | grep -c '<node') try=$t"
+    printf '%s' "$X" | grep -q '<node' && break; sleep 5
+  done
   B=$(printf '%s' "$X" | python3 -c '
 import sys,re
 x=sys.stdin.read()
@@ -17,6 +20,7 @@ for m in re.finditer(r"<node[^>]*>", x):
         if b:
             l,t,r,bo=map(int,b.groups()); print((l+r)//2, (t+bo)//2); break
 ' || true)
+  echo "W1_DEBUG field_bounds=${B:-none}"
   [ -n "$B" ] && A input tap $B || true
   sleep 2
 }
