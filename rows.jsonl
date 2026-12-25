@@ -1,0 +1,8 @@
+{"trial_id":"t1","workflow_id":"w1","interruption_id":"t","side":"slime","budget":{"steps":50},"end_state_ok":true,"lost_work":false,"duplicate_effects":0,"founder_intervention":0,"recovery_seconds":100}
+{"trial_id":"t1","workflow_id":"w1","interruption_id":"t","side":"baseline:x","budget":{"steps":50},"end_state_ok":false,"lost_work":false,"duplicate_effects":0,"founder_intervention":0,"recovery_seconds":null}
+{"trial_id":"t2","workflow_id":"w1","interruption_id":"t","side":"slime","budget":{"steps":50},"end_state_ok":true,"lost_work":false,"duplicate_effects":0,"founder_intervention":0,"recovery_seconds":200}
+{"trial_id":"t2","workflow_id":"w1","interruption_id":"t","side":"baseline:x","budget":{"steps":50},"end_state_ok":true,"lost_work":false,"duplicate_effects":0,"founder_intervention":0,"recovery_seconds":150}
+{"trial_id":"t3","workflow_id":"w2","interruption_id":"t+1","side":"slime","budget":{"steps":50},"end_state_ok":true,"lost_work":true,"duplicate_effects":0,"founder_intervention":0,"recovery_seconds":80}
+{"trial_id":"t3","workflow_id":"w2","interruption_id":"t+1","side":"baseline:x","budget":{"steps":50},"end_state_ok":true,"lost_work":false,"duplicate_effects":0,"founder_intervention":0,"recovery_seconds":120}
+{"trial_id":"t4","workflow_id":"w2","interruption_id":"t","side":"slime","budget":{"steps":50},"end_state_ok":true,"lost_work":false,"duplicate_effects":0,"founder_intervention":0,"recovery_seconds":90}
+{"trial_id":"t4","workflow_id":"w2","interruption_id":"t","side":"baseline:x","budget":{"steps":80},"end_state_ok":true,"lost_work":false,"duplicate_effects":0,"founder_intervention":0,"recovery_seconds":120}

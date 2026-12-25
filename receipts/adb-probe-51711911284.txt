@@ -1,0 +1,10 @@
+run https://github.com/viftode4/slime-gf2flip-public/actions/runs/51711911284
+conclusion success (run completed 02:56 UTC; queued 02:47, in_progress 02:53)
+script: ../probes/adb-probe.sh (sha256 13c31114b73dbabba45ee628955d2dcdaf286b6c1e0830ad952faefba7115f67)
+log lines:
+boot=1
+List of devices attached
+emulator-5554	device
+airplane_mode_on=0
+packages=205
+sdcard_roundtrip=probe

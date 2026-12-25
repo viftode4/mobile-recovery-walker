@@ -1,0 +1,5 @@
+run: https://github.com/viftode4/slime-gf2flip-public/actions/runs/51708134366 (conclusion success, branch ci-try-1798165034, deleted by ci-try)
+date: boot log lines 02:21:12Z-02:23:41Z UTC on runner; receipt written 02:34 UTC
+t	run	2026-12-25T02:21:12.8016264Z crw-rw---- 1 root kvm 10, 232 Dec 25 02:16 /dev/kvm
+t	run	2026-12-25T02:21:12.8127982Z Mem:              15           0          14           0           0          14
+t	run	2026-12-25T02:23:41.7926480Z BOOTED after 61 s

@@ -1,0 +1,9 @@
+run: viftode4/slime-gf2flip-public 51764086841 (ci-try, free runner, budtmo/docker-android:emulator_13.0, Samsung Galaxy S10)
+apk: sen0609/D-GARA@eba46e0 adbsmarttest.apk, 6604005 bytes, sha256 9ab40526f392ec6b9cd6df73eccc59cd2473b389d314e594539175b1a6851dba
+Digest: sha256:73a9f5ee398c22121fa010e01ed6485a127c5162c026652ebcb8c29228576b38
+Status: Downloaded newer image for budtmo/docker-android:emulator_13.0
+boot=1
+Success
+installed=1
+pkg_line=package:com.example.adbsmarttest
+reading 09:51 UTC 25 Dec: installed=1; no device trial, no agent run, no scorer. Not a recovery result.

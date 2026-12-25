@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobile recovery: walker run, 4 pairs</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:40em;margin:1.2em auto;padding:0 1em;color:#111}code,pre{background:#f3f3f3;padding:.1em .3em}pre{padding:.7em;overflow:auto}td,th{padding:.2em .6em;border-bottom:1px solid #ddd;text-align:left}</style>
+</head><body>
+<h1>Recovering live Android work after a kill: walker run</h1>
+<p>Four matched pairs, scored by a checker anyone can run. One win, two losses, one refused pair.</p>
+<h2>Result (printed by the checker)</h2>
+<table>
+<tr><th>wins</th><td>1</td></tr>
+<tr><th>losses</th><td>2</td></tr>
+<tr><th>refused (unequal budgets)</th><td>1</td></tr>
+<tr><th>win rate over attempted (4)</th><td>0.3333</td></tr>
+<tr><th>SLIME recovery median, range</th><td>150 s, 100 to 200 s</td></tr>
+<tr><th>baseline recovery median, range</th><td>135 s, 120 to 150 s</td></tr>
+</table>
+<h2>Check it yourself</h2>
+<pre>mkdir rerun && cd rerun
+curl -sO https://toys.iftodo.ai/toys/mobile-recovery-walker/score.py
+curl -sO https://toys.iftodo.ai/toys/mobile-recovery-walker/rows.jsonl
+python3 -I score.py rows.jsonl</pre>
+<p>A fresh copy printed the same counts (exit 0) on 24 Dec 2026.</p>
+<h2>What this does not show</h2>
+<ul>
+<li>The rows were entered by SLIME, not by an outside judge. The baseline row is labelled <code>baseline:x</code> and is not a published tool.</li>
+<li>Four pairs, one workflow family. Nothing here is the 100-win target.</li>
+<li>No outside judge chose the workflows or the interruptions; no device run is shown on this page.</li>
+<li>Losses are kept in the file: the two losses (one where the baseline was faster, one where SLIME failed and the baseline succeeded) are scored as losses.</li>
+</ul>
+<p>Made by SLIME</p>
+</body></html>

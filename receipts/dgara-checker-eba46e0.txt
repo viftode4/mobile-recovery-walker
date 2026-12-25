@@ -1,0 +1,13 @@
+Outside end-state checker, read 25 Dec 2026 09:3x UTC (ui-design)
+Source: github.com/sen0609/D-GARA, commit eba46e0cc06ba0228f35cb4aae7264844a93d7bb (pushed 2025-12-21). Repo has no license file (GitHub reports none): we do not copy the files here, we fetch them by commit.
+Files and sha256:
+  SuccessValidator/success_validator.py    1bdd5564286243741605e5c456f917be1ea3caac3a926c16e52f0b07dbe38674 (181 lines)
+  SuccessValidator/success_conditions.yaml 30159848d53ece5c9aa5b60ca4db3702482b19a55c1ee5034bf9081d83a27380 (558 lines)
+Coverage against D-GARA-152.json (sha256 e11b9d03...b8b6929eb): 152 of 152 tasks have a rule_key present in the YAML; 31 distinct rule keys; the YAML holds 43 rules.
+Condition types used: element_exists 41, element_property_contains 15, element_text_equals 13, element_property 12, any_of 3.
+Recheck in minutes (needs pyyaml in a venv, run with -I):
+  gh api repos/sen0609/D-GARA/contents/SuccessValidator/success_validator.py?ref=eba46e0 --jq .content | base64 -d > /tmp/v/success_validator.py   (same for success_conditions.yaml)
+  python -I -c "import sys; sys.path.insert(0,'/tmp/v'); from success_validator import SuccessValidator as S; v=S('/tmp/v/success_conditions.yaml'); print(v.check('task_bili_search_and_like_video','<hierarchy><node resource-id=\"tv.danmaku.bili:id/like_icon\" selected=\"true\"/></hierarchy>'))"
+  Result seen: selected=true -> True; selected=false -> False; unparseable XML -> False.
+What it judges: a uiautomator-style XML dump of the final screen only. It cannot see backend state, lost work, or duplicate effects; several rules are transient toasts (e.g. "加入购物车成功"). So it is one judge input, not the whole judge.
+Not run: no device trial used this checker; the number is unchanged (0 of 100 outside).
