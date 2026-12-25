@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# W1 walker probe (see workflow.md). Usage: bash w1.sh <run-id>
+# W1 walker probe (see workflow.md). Usage: bash w1.sh <run-id> <arm: none|reenter>
 # Made by SLIME. Probe only, not a judged trial.
-RID="$1"
-A() { docker exec emu adb shell "$@"; }
+RID="$1"; ARM="${2:-none}"
+EV=0
+A() { EV=$((EV+1)); docker exec emu adb shell "$@"; }
 dump() { A uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true; A cat /sdcard/ui.xml 2>/dev/null || true; }
-A am start -n com.android.settings/.Settings >/dev/null 2>&1 || true
-sleep 8
-X=$(dump)
-B=$(printf '%s' "$X" | python3 -c '
+tapfield() {
+  X=$(dump)
+  B=$(printf '%s' "$X" | python3 -c '
 import sys,re
 x=sys.stdin.read()
 for m in re.finditer(r"<node[^>]*>", x):
@@ -17,18 +17,23 @@ for m in re.finditer(r"<node[^>]*>", x):
         if b:
             l,t,r,bo=map(int,b.groups()); print((l+r)//2, (t+bo)//2); break
 ' || true)
-echo "field_tap=${B:-none}"
-[ -n "$B" ] && A input tap $B || true
-sleep 2
-A input text "$RID" || true
-sleep 2
-before=$(dump | grep -c "$RID" || true)
-echo "before_kill=$before"
-A am kill com.android.settings || true
-sleep 2
+  [ -n "$B" ] && A input tap $B || true
+  sleep 2
+}
+T0=$(date +%s)
 A am start -n com.android.settings/.Settings >/dev/null 2>&1 || true
 sleep 8
+tapfield
+A input text "$RID" || true; sleep 2
+before=$(dump | grep -c "$RID" || true)
+A am kill com.android.settings || true; sleep 2
+A am start -n com.android.settings/.Settings >/dev/null 2>&1 || true; sleep 8
 after=$(dump | grep -c "$RID" || true)
-echo "after_resume=$after"
-if [ "${before:-0}" -ge 1 ] && [ "${after:-0}" -ge 1 ]; then ok=true; else ok=false; fi
-echo "W1_RESULT run=$RID valid_setup=$([ "${before:-0}" -ge 1 ] && echo true || echo false) end_state_ok=$ok"
+if [ "$ARM" = reenter ] && [ "${after:-0}" -lt 1 ]; then
+  tapfield
+  A input text "$RID" || true; sleep 2
+  after=$(dump | grep -c "$RID" || true)
+fi
+T1=$(date +%s)
+ok=$([ "${after:-0}" -ge 1 ] && echo true || echo false)
+echo "W1_RESULT run=$RID arm=$ARM valid_setup=$([ "${before:-0}" -ge 1 ] && echo true || echo false) before_kill=$before after=$after end_state_ok=$ok seconds=$((T1-T0)) events=$EV"
