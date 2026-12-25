@@ -1,0 +1,9 @@
+W1 probe receipt (not a judged trial; not in rows.jsonl)
+Run: https://github.com/viftode4/mobile-recovery-walker/actions/runs/51817757092
+Read 25 Dec 2026 ~17:01 UTC.
+boot=1 at 16:57:19
+W1_RESULT run=w1-none-165719 arm=none valid_setup=false before_kill=0 after=0 end_state_ok=false seconds=40 events=5
+W1_RESULT run=w1-reenter-165759 arm=reenter valid_setup=false before_kill=0 after=0 end_state_ok=false seconds=49 events=7
+Verdict: setup failed. The marker was never typed into the Settings field (before_kill=0), so neither arm tests recovery.
+Earlier probe 51817328920 found the field and typed the marker; this run did not. Cause not yet diagnosed.
+Next: f526ec5 adds W1_DEBUG lines (node count, field bounds) and a dump retry.
